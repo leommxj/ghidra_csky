@@ -5,3 +5,56 @@ define pcodeop trap_exception;
     local tmp:2 =  i32_bit_1011;
     trap_exception(tmp);
 }
+
+
+# Supervisor instructions. Privilege checks are not modelled.
+
+define pcodeop read_control_reg;
+define pcodeop write_control_reg;
+define pcodeop cpu_wait;
+define pcodeop cpu_doze;
+define pcodeop cpu_stop;
+
+# mfcr/mtcr: select 0 maps to registers; other selects stay opaque
+:mfcr i32_r_rz, i32_cr_mfcr is i32_op = 0b0000 & i32_r_sop = 0b011000 & i32_r_pcode = 0b00001 & i32_cr_sel = 0 & i32_cr_mfcr & i32_r_rz {
+    i32_r_rz = i32_cr_mfcr;
+}
+:mfcr i32_r_rz, "cr<"^i32_cr_mfcr_n, i32_cr_sel^">" is i32_op = 0b0000 & i32_r_sop = 0b011000 & i32_r_pcode = 0b00001 & i32_cr_sel & i32_cr_mfcr_n & i32_r_rz {
+    i32_r_rz = read_control_reg(i32_cr_mfcr_n:1, i32_cr_sel:1);
+}
+:mtcr i32_r_rx, i32_cr_mtcr is i32_op = 0b0000 & i32_r_sop = 0b011001 & i32_r_pcode = 0b00001 & i32_cr_sel = 0 & i32_r_rx & i32_cr_mtcr {
+    i32_cr_mtcr = i32_r_rx;
+}
+:mtcr i32_r_rx, "cr<"^i32_cr_mtcr_n, i32_cr_sel^">" is i32_op = 0b0000 & i32_r_sop = 0b011001 & i32_r_pcode = 0b00001 & i32_cr_sel & i32_r_rx & i32_cr_mtcr_n {
+    write_control_reg(i32_cr_mtcr_n:1, i32_cr_sel:1, i32_r_rx);
+}
+
+# Operand bits 0..3 select PSR bits AF(1), FE(4), IE(6), EE(8)
+psr_mask: mask is i32_psr_bits [mask = ((i32_psr_bits & 1) << 1) | ((i32_psr_bits & 2) << 3) | ((i32_psr_bits & 4) << 4) | ((i32_psr_bits & 8) << 5);] {
+    export *[const]:4 mask;
+}
+
+:psrclr i32_psr_bits is i32_op = 0b0000 & i32_r_sop = 0b011100 & i32_r_pcode = 0b00001 & i32_r_rz = 0 & i32_r_rx = 0 & i32_psr_zero = 0 & i32_psr_bits & psr_mask {
+    PSR = PSR & ~psr_mask;
+}
+:psrset i32_psr_bits is i32_op = 0b0000 & i32_r_sop = 0b011101 & i32_r_pcode = 0b00001 & i32_r_rz = 0 & i32_r_rx = 0 & i32_psr_zero = 0 & i32_psr_bits & psr_mask {
+    PSR = PSR | psr_mask;
+}
+
+:rte is i32_op = 0b0000 & i32_r_sop = 0b010000 & i32_r_pcode = 0b00001 & i32_r_rz = 0 & i32_r_rx = 0 & i32_r_imm5 = 0 {
+    PSR = EPSR;
+    return [EPC];
+}
+:rfi is i32_op = 0b0000 & i32_r_sop = 0b010001 & i32_r_pcode = 0b00001 & i32_r_rz = 0 & i32_r_rx = 0 & i32_r_imm5 = 0 {
+    PSR = FPSR & 0xff00ffff;
+    return [FPC];
+}
+:stop is i32_op = 0b0000 & i32_r_sop = 0b010010 & i32_r_pcode = 0b00001 & i32_r_rz = 0 & i32_r_rx = 0 & i32_r_imm5 = 0 {
+    cpu_stop();
+}
+:wait is i32_op = 0b0000 & i32_r_sop = 0b010011 & i32_r_pcode = 0b00001 & i32_r_rz = 0 & i32_r_rx = 0 & i32_r_imm5 = 0 {
+    cpu_wait();
+}
+:doze is i32_op = 0b0000 & i32_r_sop = 0b010100 & i32_r_pcode = 0b00001 & i32_r_rz = 0 & i32_r_rx = 0 & i32_r_imm5 = 0 {
+    cpu_doze();
+}

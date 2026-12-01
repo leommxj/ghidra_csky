@@ -188,17 +188,17 @@
 - [ ] CPOP32 Co-processor operation instruction
 #### Privileged instruction
 ##### control register operation
-- [ ] MFCR32 Read from control register
-- [ ] MTCR32 Write to control register
-- [ ] PSRSET32 Set PSR bit
-- [ ] PSRCLR32 Clear PSR bit
+- [x] MFCR32 Read from control register
+- [x] MTCR32 Write to control register
+- [x] PSRSET32 Set PSR bit
+- [x] PSRCLR32 Clear PSR bit
 ##### Low power consumption
-- [ ] WAIT32 Enter low power consumption wait mode
-- [ ] DOZE32 Enter low power consumption doze mode
-- [ ] STOP32 Enter low power consumption stop mode
+- [x] WAIT32 Enter low power consumption wait mode
+- [x] DOZE32 Enter low power consumption doze mode
+- [x] STOP32 Enter low power consumption stop mode
 ##### Abnormal return
-- [ ] RTE32 Return from abnormal and normal interrupt
-- [ ] RFI32 Return from fast interrupt
+- [x] RTE32 Return from abnormal and normal interrupt
+- [x] RFI32 Return from fast interrupt
 ##### Safe state
 - [ ] STRAP32 Enter safe state
 - [ ] SRTE32 Return from safe state
@@ -297,10 +297,10 @@
 - [ ] BPOP16.H Binary pop of translated half-word
 - [ ] BPOP16.W Binary pop of translated word
 #####  interrupt nesting acceleration
-- [ ] NIE Interrupt nesting enable
-- [ ] NIR Interrupt nesting return
-- [ ] IPUSH Interrupt push
-- [ ] IPOP Interrupt pop
+- [x] NIE Interrupt nesting enable
+- [x] NIR Interrupt nesting return
+- [x] IPUSH Interrupt push
+- [x] IPOP Interrupt pop
 
 ### Float
 TBD

@@ -52,7 +52,24 @@ define token ins32(32)
 
     i32_bit_1215 = (28,31)
     i32_bit_1011 = (26,27)
+
+    # Supervisor instructions
+    i32_cr_mfcr = (0,4)      # mfcr: control register number
+    i32_cr_mtcr = (16,20)    # mtcr: control register number
+    i32_cr_mfcr_n = (0,4)
+    i32_cr_mtcr_n = (16,20)
+    i32_cr_sel = (5,9)
+    i32_psr_bits = (5,8)
+    i32_psr_zero = (9,9)
 ;
+
+attach variables [i32_cr_mfcr i32_cr_mtcr] [PSR VBR EPSR FPSR EPC FPC cr6 cr7 cr8 cr9 cr10 GCR GSR CPID cr14 cr15 cr16 cr17 CCR CAPR PACR RID cr22 cr23 cr24 cr25 cr26 cr27 cr28 cr29 cr30 cr31];
+
+# print select and unnamed register numbers in decimal, as objdump does
+attach names [i32_cr_mfcr_n i32_cr_mtcr_n i32_cr_sel] ["0" "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "11" "12" "13" "14" "15" "16" "17" "18" "19" "20" "21" "22" "23" "24" "25" "26" "27" "28" "29" "30" "31"];
+
+# psrset/psrclr operand, in the bit order EE IE FE AF
+attach names [i32_psr_bits] ["0" "af" "fe" "fe, af" "ie" "ie, af" "ie, fe" "ie, fe, af" "ee" "ee, af" "ee, fe" "ee, fe, af" "ee, ie" "ee, ie, af" "ee, ie, fe" "ee, ie, fe, af"];
 
 
 attach variables [i32_r_rz i32_r_rx i32_r_ry    i32_imm12_rz i32_imm12_rx i32_imm12_ry    i32_imm16_rz i32_imm16_rx    i32_imm18_rz] [r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 sp r15 r16 r17 r18 r19 r20 r21 r22 r23 r24 r25 r26 r27 r28 r29 r30 r31];

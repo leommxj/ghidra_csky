@@ -70,3 +70,33 @@ attach variables [i16_r3_rz i16_r3_ry i16_r3_rx    i16_imm8_rz i16_imm8_rx i16_i
 :bkpt is i16_optype = 0b00 & i16_4op = 0b0000 & i16_j_offset = 0 {
     stub();
 }
+
+# Interrupt nesting instructions (0x1460..0x1463)
+
+:nie is i16_optype = 0b00 & i16_4op = 0b0101 & i16_imm7_immh = 0 & i16_imm7_sop = 0b011 & i16_imm7_imml = 0 {
+    push(EPC);
+    push(EPSR);
+    PSR = PSR | 0x140;
+}
+:nir is i16_optype = 0b00 & i16_4op = 0b0101 & i16_imm7_immh = 0 & i16_imm7_sop = 0b011 & i16_imm7_imml = 1 {
+    pop(EPSR);
+    pop(EPC);
+    PSR = EPSR;
+    return [EPC];
+}
+:ipush is i16_optype = 0b00 & i16_4op = 0b0101 & i16_imm7_immh = 0 & i16_imm7_sop = 0b011 & i16_imm7_imml = 2 {
+    push(r13);
+    push(r12);
+    push(r3);
+    push(r2);
+    push(r1);
+    push(r0);
+}
+:ipop is i16_optype = 0b00 & i16_4op = 0b0101 & i16_imm7_immh = 0 & i16_imm7_sop = 0b011 & i16_imm7_imml = 3 {
+    pop(r0);
+    pop(r1);
+    pop(r2);
+    pop(r3);
+    pop(r12);
+    pop(r13);
+}

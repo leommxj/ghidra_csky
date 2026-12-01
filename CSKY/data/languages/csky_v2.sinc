@@ -18,6 +18,10 @@ define register offset=0x100 size=4 [hi lo];
 define register offset=0x200 size=4 [PSR VBR EPSR FPSR EPC FPC GCR GSR CPID CCR CAPR PACR RID];
 define bitrange psr_cf=PSR[31,1];
 
+# Control registers reached by mfcr/mtcr (select 0) that have no name above
+define register offset=0x400 size=4
+    [cr6 cr7 cr8 cr9 cr10 cr14 cr15 cr16 cr17 cr22 cr23 cr24 cr25 cr26 cr27 cr28 cr29 cr30 cr31];
+
 # Alternative registers
 define register offset=0x300 size=4
     [r0a r1a r2a r3a r4a r5a r6a r7a r8a r9a r10a r11a r12a r13a r14a r15a r14_spv];
