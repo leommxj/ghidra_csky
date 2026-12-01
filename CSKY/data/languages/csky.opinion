@@ -1,0 +1,5 @@
+<opinions>
+  <constraint loader="Executable and Linking Format (ELF)" compilerSpecID="default">
+    <constraint primary="252" processor="C-SKY v2" endian="little" size="32" />
+  </constraint>
+</opinions>
