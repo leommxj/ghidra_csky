@@ -58,3 +58,9 @@ psr_mask: mask is i32_psr_bits [mask = ((i32_psr_bits & 1) << 1) | ((i32_psr_bit
 :doze is i32_op = 0b0000 & i32_r_sop = 0b010100 & i32_r_pcode = 0b00001 & i32_r_rz = 0 & i32_r_rx = 0 & i32_r_imm5 = 0 {
     cpu_doze();
 }
+
+
+define pcodeop cpu_sync;
+:sync is i32_op = 0b0000 & i32_r_sop = 0b000001 & i32_r_pcode = 0b00001 & i32_r_rz = 0 & i32_r_rx = 0 {
+    cpu_sync();
+}

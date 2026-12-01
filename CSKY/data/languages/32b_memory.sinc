@@ -157,3 +157,28 @@ pop32braced: {pop32r28, pop32list2, pop32lr, pop32list1} is pop32r28 & pop32list
     local tmp:4 = r15 & 0xfffffffe;
     return [tmp];
 }
+
+
+# Global-base-relative stores (the matching loads are in 32b_data.sinc): address = r28 + (offset scaled by the access size)
+with : i32_op = 0b0011 {
+    :srs.b i32_imm18_rz, [disp] is i32_imm18_sop = 0b100 & i32_imm18_rz & i32_imm18_imm_h & i32_imm18_imm_l [disp = (i32_imm18_imm_h<<16)+i32_imm18_imm_l;] {
+        *:1 (r28 + disp) = i32_imm18_rz:1;
+    }
+    :srs.h i32_imm18_rz, [disp] is i32_imm18_sop = 0b101 & i32_imm18_rz & i32_imm18_imm_h & i32_imm18_imm_l [disp = ((i32_imm18_imm_h<<16)+i32_imm18_imm_l)<<1;] {
+        *:2 (r28 + disp) = i32_imm18_rz:2;
+    }
+    :srs.w i32_imm18_rz, [disp] is i32_imm18_sop = 0b110 & i32_imm18_rz & i32_imm18_imm_h & i32_imm18_imm_l [disp = ((i32_imm18_imm_h<<16)+i32_imm18_imm_l)<<2;] {
+        *:4 (r28 + disp) = i32_imm18_rz:4;
+    }
+}
+
+# ldm/stm: rz+1 registers starting at ry, at consecutive words from (rx).
+# The register range depends on operand fields, so it is left as an opaque operation.
+define pcodeop load_multiple;
+define pcodeop store_multiple;
+:ldm i32_r_ry, i32_r_rz, (i32_r_rx) is i32_op = 0b0100 & i32_r_sop = 0b000111 & i32_r_pcode = 0b00001 & i32_r_ry & i32_r_rz & i32_r_rx {
+    load_multiple(i32_r_rx, i32_r_ry:1, i32_r_rz:1);
+}
+:stm i32_r_ry, i32_r_rz, (i32_r_rx) is i32_op = 0b0101 & i32_r_sop = 0b000111 & i32_r_pcode = 0b00001 & i32_r_ry & i32_r_rz & i32_r_rx {
+    store_multiple(i32_r_rx, i32_r_ry:1, i32_r_rz:1);
+}

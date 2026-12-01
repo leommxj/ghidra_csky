@@ -184,6 +184,14 @@ with : i32_op = 0b0001 {
             i32_r_rz = ~i32_r_rx;
         }
     }
+    with : i32_r_sop = 0b001000 {
+        :tst i32_r_rx, i32_r_ry is i32_r_pcode = 0b00100 & i32_r_rz = 0 & i32_r_rx & i32_r_ry {
+            psr_cf = ((i32_r_rx & i32_r_ry) != 0);
+        }
+        :tstnbz i32_r_rx is i32_r_pcode = 0b01000 & i32_r_rz = 0 & i32_r_ry = 0 & i32_r_rx {
+            psr_cf = ((i32_r_rx & 0xff) != 0) && ((i32_r_rx & 0xff00) != 0) && ((i32_r_rx & 0xff0000) != 0) && ((i32_r_rx & 0xff000000) != 0);
+        }
+    }
 }
 with : i32_op = 0b1001 {
     :andi i32_imm12_rz, i32_imm12_rx, i32_imm12_imm is i32_imm12_sop = 0b0010 & i32_imm12_rz & i32_imm12_rx & i32_imm12_imm {
@@ -369,4 +377,45 @@ with : i32_op = 0b0001 {
 :bmaski i32_r_rz, oimm is i32_op = 0b0001 & i32_r_rx = 0b00000 & i32_r_sop = 0b010100 & i32_r_pcode = 0b00001 & i32_r_rz & i32_r_imm5 [oimm = i32_r_imm5+1;] {
     local tmp:4 = (1 << oimm) - 1;
     i32_r_rz = tmp;
+}
+
+# Byte extract, find-first, decrement-and-test, 16-bit multiply
+with : i32_op = 0b0001 {
+    # xtrbN: N=0 is the most significant byte. C is set when the result is not zero.
+    :xtrb0 i32_r_rz, i32_r_rx is i32_r_sop = 0b011100 & i32_r_pcode = 0b00001 & i32_r_ry = 0 & i32_r_rz & i32_r_rx {
+        i32_r_rz = (i32_r_rx >> 24) & 0xff;
+        psr_cf = (i32_r_rz != 0);
+    }
+    :xtrb1 i32_r_rz, i32_r_rx is i32_r_sop = 0b011100 & i32_r_pcode = 0b00010 & i32_r_ry = 0 & i32_r_rz & i32_r_rx {
+        i32_r_rz = (i32_r_rx >> 16) & 0xff;
+        psr_cf = (i32_r_rz != 0);
+    }
+    :xtrb2 i32_r_rz, i32_r_rx is i32_r_sop = 0b011100 & i32_r_pcode = 0b00100 & i32_r_ry = 0 & i32_r_rz & i32_r_rx {
+        i32_r_rz = (i32_r_rx >> 8) & 0xff;
+        psr_cf = (i32_r_rz != 0);
+    }
+    :xtrb3 i32_r_rz, i32_r_rx is i32_r_sop = 0b011100 & i32_r_pcode = 0b01000 & i32_r_ry = 0 & i32_r_rz & i32_r_rx {
+        i32_r_rz = i32_r_rx & 0xff;
+        psr_cf = (i32_r_rz != 0);
+    }
+    # ff0/ff1: count of leading ones/zeros
+    :ff0 i32_r_rz, i32_r_rx is i32_r_sop = 0b011111 & i32_r_pcode = 0b00001 & i32_r_ry = 0 & i32_r_rz & i32_r_rx {
+        local inv:4 = ~i32_r_rx;
+        i32_r_rz = lzcount(inv);
+    }
+    :ff1 i32_r_rz, i32_r_rx is i32_r_sop = 0b011111 & i32_r_pcode = 0b00010 & i32_r_ry = 0 & i32_r_rz & i32_r_rx {
+        i32_r_rz = lzcount(i32_r_rx);
+    }
+    # rz = rx - imm; C = rz > 0 / rz < 0 / rz != 0 (signed)
+    :decgt i32_r_rz, i32_r_rx, i32_r_imm5 is i32_r_sop = 0b000100 & i32_r_pcode = 0b00001 & i32_r_rz & i32_r_rx & i32_r_imm5 {
+        i32_r_rz = i32_r_rx - i32_r_imm5;
+        psr_cf = (i32_r_rz s> 0);
+    }
+    :decne i32_r_rz, i32_r_rx, i32_r_imm5 is i32_r_sop = 0b000100 & i32_r_pcode = 0b00100 & i32_r_rz & i32_r_rx & i32_r_imm5 {
+        i32_r_rz = i32_r_rx - i32_r_imm5;
+        psr_cf = (i32_r_rz != 0);
+    }
+    :mulsh i32_r_rz, i32_r_rx, i32_r_ry is i32_r_sop = 0b100100 & i32_r_pcode = 0b00001 & i32_r_rz & i32_r_rx & i32_r_ry {
+        i32_r_rz = sext(i32_r_rx[0,16]) * sext(i32_r_ry[0,16]);
+    }
 }
