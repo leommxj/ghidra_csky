@@ -94,8 +94,8 @@ with : i16_optype = 0b01 & i16_4op = 0b1011 {
 } 
 
 # lrw instruction ----1
-:lrw i16_imm7_rz, label is i16_optype = 0b00 & i16_4op = 0b0000 & i16_imm7_immh & i16_imm7_imml & i16_imm7_rz [label = (((0x80+(~((i16_imm7_immh<<5)+i16_imm7_imml)))<<2) + inst_start) & 0xfffffffc;] {
-    local tmp:4 = (((0x80+(~((i16_imm7_immh<<5)+i16_imm7_imml)))<<2) + inst_start) & 0xfffffffc;
+:lrw i16_imm7_rz, label is i16_optype = 0b00 & i16_4op = 0b0000 & i16_imm7_immh & i16_imm7_imml & i16_imm7_rz [label = (((0x80+((~((i16_imm7_immh<<5)+i16_imm7_imml))&0x7f))<<2) + inst_start) & 0xfffffffc;] {
+    local tmp:4 = (((0x80+((~((i16_imm7_immh<<5)+i16_imm7_imml))&0x7f))<<2) + inst_start) & 0xfffffffc;
     i16_imm7_rz = *:4 (tmp);
 }
 # lrw instruction ----2
