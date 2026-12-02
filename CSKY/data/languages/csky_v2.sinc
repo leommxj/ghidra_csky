@@ -40,3 +40,7 @@ macro pop(x){
 	x = *:4 sp;
 	sp = sp + 4;
 }
+
+# LDM/STM endpoint used only while decoding the register-range display.
+define register offset=0x2200 size=4 [ multi_ctx ];
+define context multi_ctx multi_last=(0,5) noflow multi_last_name=(0,5) noflow;
