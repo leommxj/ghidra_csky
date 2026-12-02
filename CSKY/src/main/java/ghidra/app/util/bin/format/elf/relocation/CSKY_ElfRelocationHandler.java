@@ -9,12 +9,16 @@ import ghidra.program.model.reloc.Relocation.Status;
 import ghidra.program.model.reloc.RelocationResult;
 import ghidra.sleigh.grammar.SleighParser_SemanticParser.return_stmt_return;
 import ghidra.util.exception.NotFoundException;
-import jnr.ffi.Struct.int16_t;
 
 public class CSKY_ElfRelocationHandler extends ElfRelocationHandler {
+	private static final int EF_CSKY_ABIMASK = 0xf0000000;
+	private static final int EF_CSKY_ABIV2 = 0x20000000;
+
 	@Override
 	public boolean canRelocate(ElfHeader elf) {
-		return elf.e_machine() == 39;// 39 is csky old/mcore
+		return elf.e_machine() == 39 ||
+			(elf.e_machine() == ElfConstants.EM_CSKY &&
+				(elf.e_flags() & EF_CSKY_ABIMASK) == EF_CSKY_ABIV2);
 	}
 
 	@Override
