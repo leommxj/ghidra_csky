@@ -9,7 +9,7 @@
     i16_r3_rz = i16_r3_rx + i16_r3_ry;
 }
 :addc i16_r4_rz, i16_r4_rx is i16_optype = 0b01 & i16_4op = 0b1000 & i16_r4_sop = 0b01 & i16_r4_rz & i16_r4_rx {
-	local tmp:4 = psr_cf;
+	local tmp:4 = zext(psr_cf);
 	psr_cf = carry(i16_r4_rz, i16_r4_rx) || ( i16_r4_rz + i16_r4_rx == 0xFFFFFFFF && tmp == 1 );
 	i16_r4_rz = i16_r4_rz + i16_r4_rx + tmp;
 }
@@ -38,7 +38,7 @@
     i16_r3_rz = i16_r3_rx - i16_r3_ry;
 }
 :subc i16_r4_rz, i16_r4_rx is i16_optype = 0b01 & i16_4op = 0b1000 & i16_r4_sop = 0b11 & i16_r4_rz & i16_r4_rx {
-	local tmp:4 = psr_cf;
+	local tmp:4 = zext(psr_cf);
 	psr_cf = (i16_r4_rz >= i16_r4_rx) && ( tmp != 0b0 || i16_r4_rz != i16_r4_rx );
 	i16_r4_rz = i16_r4_rz - i16_r4_rx - (tmp ^ 1);
 }
@@ -223,6 +223,6 @@ with : i16_optype = 0b01 & i16_4op = 0b1111 {
         i16_r4_rz = i16_r4_rx * i16_r4_rz;
     }
     :mulsh i16_r4_rz, i16_r4_rx is i16_r4_sop = 0b01 & i16_r4_rz & i16_r4_rx {
-        i16_r4_rz = zext(i16_r4_rx[0,16]) * zext(i16_r4_rz[0,16]);
+        i16_r4_rz = sext(i16_r4_rx[0,16]) * sext(i16_r4_rz[0,16]);
     }
 }
