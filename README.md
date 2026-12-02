@@ -18,3 +18,7 @@
 
 ### Instructions
 see [Instructions](./Instructions.md)
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
