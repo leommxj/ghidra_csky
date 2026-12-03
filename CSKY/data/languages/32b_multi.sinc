@@ -1,0 +1,114 @@
+# Fixed GPR operands keep the decoded read/write set exact.
+multi_r0: is i32_bit_2125>0 {}
+multi_r0: off is i32_op=4 & i32_bit_2125<=0 & multi_last>=0 & i32_bit_2125 & i32_r_rx [off=(0-i32_bit_2125)*4;] { r0 = *:4 (i32_r_rx + off); }
+multi_r0: off is i32_op=5 & i32_bit_2125<=0 & multi_last>=0 & i32_bit_2125 & i32_r_rx [off=(0-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r0; }
+multi_r1: is i32_bit_2125>1 | multi_last<1 {}
+multi_r1: off is i32_op=4 & i32_bit_2125<=1 & multi_last>=1 & i32_bit_2125 & i32_r_rx [off=(1-i32_bit_2125)*4;] { r1 = *:4 (i32_r_rx + off); }
+multi_r1: off is i32_op=5 & i32_bit_2125<=1 & multi_last>=1 & i32_bit_2125 & i32_r_rx [off=(1-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r1; }
+multi_r2: is i32_bit_2125>2 | multi_last<2 {}
+multi_r2: off is i32_op=4 & i32_bit_2125<=2 & multi_last>=2 & i32_bit_2125 & i32_r_rx [off=(2-i32_bit_2125)*4;] { r2 = *:4 (i32_r_rx + off); }
+multi_r2: off is i32_op=5 & i32_bit_2125<=2 & multi_last>=2 & i32_bit_2125 & i32_r_rx [off=(2-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r2; }
+multi_r3: is i32_bit_2125>3 | multi_last<3 {}
+multi_r3: off is i32_op=4 & i32_bit_2125<=3 & multi_last>=3 & i32_bit_2125 & i32_r_rx [off=(3-i32_bit_2125)*4;] { r3 = *:4 (i32_r_rx + off); }
+multi_r3: off is i32_op=5 & i32_bit_2125<=3 & multi_last>=3 & i32_bit_2125 & i32_r_rx [off=(3-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r3; }
+multi_r4: is i32_bit_2125>4 | multi_last<4 {}
+multi_r4: off is i32_op=4 & i32_bit_2125<=4 & multi_last>=4 & i32_bit_2125 & i32_r_rx [off=(4-i32_bit_2125)*4;] { r4 = *:4 (i32_r_rx + off); }
+multi_r4: off is i32_op=5 & i32_bit_2125<=4 & multi_last>=4 & i32_bit_2125 & i32_r_rx [off=(4-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r4; }
+multi_r5: is i32_bit_2125>5 | multi_last<5 {}
+multi_r5: off is i32_op=4 & i32_bit_2125<=5 & multi_last>=5 & i32_bit_2125 & i32_r_rx [off=(5-i32_bit_2125)*4;] { r5 = *:4 (i32_r_rx + off); }
+multi_r5: off is i32_op=5 & i32_bit_2125<=5 & multi_last>=5 & i32_bit_2125 & i32_r_rx [off=(5-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r5; }
+multi_r6: is i32_bit_2125>6 | multi_last<6 {}
+multi_r6: off is i32_op=4 & i32_bit_2125<=6 & multi_last>=6 & i32_bit_2125 & i32_r_rx [off=(6-i32_bit_2125)*4;] { r6 = *:4 (i32_r_rx + off); }
+multi_r6: off is i32_op=5 & i32_bit_2125<=6 & multi_last>=6 & i32_bit_2125 & i32_r_rx [off=(6-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r6; }
+multi_r7: is i32_bit_2125>7 | multi_last<7 {}
+multi_r7: off is i32_op=4 & i32_bit_2125<=7 & multi_last>=7 & i32_bit_2125 & i32_r_rx [off=(7-i32_bit_2125)*4;] { r7 = *:4 (i32_r_rx + off); }
+multi_r7: off is i32_op=5 & i32_bit_2125<=7 & multi_last>=7 & i32_bit_2125 & i32_r_rx [off=(7-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r7; }
+
+multi_r8: is i32_bit_2125>8 | multi_last<8 {}
+multi_r8: off is i32_op=4 & i32_bit_2125<=8 & multi_last>=8 & i32_bit_2125 & i32_r_rx [off=(8-i32_bit_2125)*4;] { r8 = *:4 (i32_r_rx + off); }
+multi_r8: off is i32_op=5 & i32_bit_2125<=8 & multi_last>=8 & i32_bit_2125 & i32_r_rx [off=(8-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r8; }
+multi_r9: is i32_bit_2125>9 | multi_last<9 {}
+multi_r9: off is i32_op=4 & i32_bit_2125<=9 & multi_last>=9 & i32_bit_2125 & i32_r_rx [off=(9-i32_bit_2125)*4;] { r9 = *:4 (i32_r_rx + off); }
+multi_r9: off is i32_op=5 & i32_bit_2125<=9 & multi_last>=9 & i32_bit_2125 & i32_r_rx [off=(9-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r9; }
+multi_r10: is i32_bit_2125>10 | multi_last<10 {}
+multi_r10: off is i32_op=4 & i32_bit_2125<=10 & multi_last>=10 & i32_bit_2125 & i32_r_rx [off=(10-i32_bit_2125)*4;] { r10 = *:4 (i32_r_rx + off); }
+multi_r10: off is i32_op=5 & i32_bit_2125<=10 & multi_last>=10 & i32_bit_2125 & i32_r_rx [off=(10-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r10; }
+multi_r11: is i32_bit_2125>11 | multi_last<11 {}
+multi_r11: off is i32_op=4 & i32_bit_2125<=11 & multi_last>=11 & i32_bit_2125 & i32_r_rx [off=(11-i32_bit_2125)*4;] { r11 = *:4 (i32_r_rx + off); }
+multi_r11: off is i32_op=5 & i32_bit_2125<=11 & multi_last>=11 & i32_bit_2125 & i32_r_rx [off=(11-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r11; }
+multi_r12: is i32_bit_2125>12 | multi_last<12 {}
+multi_r12: off is i32_op=4 & i32_bit_2125<=12 & multi_last>=12 & i32_bit_2125 & i32_r_rx [off=(12-i32_bit_2125)*4;] { r12 = *:4 (i32_r_rx + off); }
+multi_r12: off is i32_op=5 & i32_bit_2125<=12 & multi_last>=12 & i32_bit_2125 & i32_r_rx [off=(12-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r12; }
+multi_r13: is i32_bit_2125>13 | multi_last<13 {}
+multi_r13: off is i32_op=4 & i32_bit_2125<=13 & multi_last>=13 & i32_bit_2125 & i32_r_rx [off=(13-i32_bit_2125)*4;] { r13 = *:4 (i32_r_rx + off); }
+multi_r13: off is i32_op=5 & i32_bit_2125<=13 & multi_last>=13 & i32_bit_2125 & i32_r_rx [off=(13-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r13; }
+multi_r14: is i32_bit_2125>14 | multi_last<14 {}
+multi_r14: off is i32_op=4 & i32_bit_2125<=14 & multi_last>=14 & i32_bit_2125 & i32_r_rx [off=(14-i32_bit_2125)*4;] { sp = *:4 (i32_r_rx + off); }
+multi_r14: off is i32_op=5 & i32_bit_2125<=14 & multi_last>=14 & i32_bit_2125 & i32_r_rx [off=(14-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = sp; }
+multi_r15: is i32_bit_2125>15 | multi_last<15 {}
+multi_r15: off is i32_op=4 & i32_bit_2125<=15 & multi_last>=15 & i32_bit_2125 & i32_r_rx [off=(15-i32_bit_2125)*4;] { r15 = *:4 (i32_r_rx + off); }
+multi_r15: off is i32_op=5 & i32_bit_2125<=15 & multi_last>=15 & i32_bit_2125 & i32_r_rx [off=(15-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r15; }
+
+multi_r16: is i32_bit_2125>16 | multi_last<16 {}
+multi_r16: off is i32_op=4 & i32_bit_2125<=16 & multi_last>=16 & i32_bit_2125 & i32_r_rx [off=(16-i32_bit_2125)*4;] { r16 = *:4 (i32_r_rx + off); }
+multi_r16: off is i32_op=5 & i32_bit_2125<=16 & multi_last>=16 & i32_bit_2125 & i32_r_rx [off=(16-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r16; }
+multi_r17: is i32_bit_2125>17 | multi_last<17 {}
+multi_r17: off is i32_op=4 & i32_bit_2125<=17 & multi_last>=17 & i32_bit_2125 & i32_r_rx [off=(17-i32_bit_2125)*4;] { r17 = *:4 (i32_r_rx + off); }
+multi_r17: off is i32_op=5 & i32_bit_2125<=17 & multi_last>=17 & i32_bit_2125 & i32_r_rx [off=(17-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r17; }
+multi_r18: is i32_bit_2125>18 | multi_last<18 {}
+multi_r18: off is i32_op=4 & i32_bit_2125<=18 & multi_last>=18 & i32_bit_2125 & i32_r_rx [off=(18-i32_bit_2125)*4;] { r18 = *:4 (i32_r_rx + off); }
+multi_r18: off is i32_op=5 & i32_bit_2125<=18 & multi_last>=18 & i32_bit_2125 & i32_r_rx [off=(18-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r18; }
+multi_r19: is i32_bit_2125>19 | multi_last<19 {}
+multi_r19: off is i32_op=4 & i32_bit_2125<=19 & multi_last>=19 & i32_bit_2125 & i32_r_rx [off=(19-i32_bit_2125)*4;] { r19 = *:4 (i32_r_rx + off); }
+multi_r19: off is i32_op=5 & i32_bit_2125<=19 & multi_last>=19 & i32_bit_2125 & i32_r_rx [off=(19-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r19; }
+multi_r20: is i32_bit_2125>20 | multi_last<20 {}
+multi_r20: off is i32_op=4 & i32_bit_2125<=20 & multi_last>=20 & i32_bit_2125 & i32_r_rx [off=(20-i32_bit_2125)*4;] { r20 = *:4 (i32_r_rx + off); }
+multi_r20: off is i32_op=5 & i32_bit_2125<=20 & multi_last>=20 & i32_bit_2125 & i32_r_rx [off=(20-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r20; }
+multi_r21: is i32_bit_2125>21 | multi_last<21 {}
+multi_r21: off is i32_op=4 & i32_bit_2125<=21 & multi_last>=21 & i32_bit_2125 & i32_r_rx [off=(21-i32_bit_2125)*4;] { r21 = *:4 (i32_r_rx + off); }
+multi_r21: off is i32_op=5 & i32_bit_2125<=21 & multi_last>=21 & i32_bit_2125 & i32_r_rx [off=(21-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r21; }
+multi_r22: is i32_bit_2125>22 | multi_last<22 {}
+multi_r22: off is i32_op=4 & i32_bit_2125<=22 & multi_last>=22 & i32_bit_2125 & i32_r_rx [off=(22-i32_bit_2125)*4;] { r22 = *:4 (i32_r_rx + off); }
+multi_r22: off is i32_op=5 & i32_bit_2125<=22 & multi_last>=22 & i32_bit_2125 & i32_r_rx [off=(22-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r22; }
+multi_r23: is i32_bit_2125>23 | multi_last<23 {}
+multi_r23: off is i32_op=4 & i32_bit_2125<=23 & multi_last>=23 & i32_bit_2125 & i32_r_rx [off=(23-i32_bit_2125)*4;] { r23 = *:4 (i32_r_rx + off); }
+multi_r23: off is i32_op=5 & i32_bit_2125<=23 & multi_last>=23 & i32_bit_2125 & i32_r_rx [off=(23-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r23; }
+
+multi_r24: is i32_bit_2125>24 | multi_last<24 {}
+multi_r24: off is i32_op=4 & i32_bit_2125<=24 & multi_last>=24 & i32_bit_2125 & i32_r_rx [off=(24-i32_bit_2125)*4;] { r24 = *:4 (i32_r_rx + off); }
+multi_r24: off is i32_op=5 & i32_bit_2125<=24 & multi_last>=24 & i32_bit_2125 & i32_r_rx [off=(24-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r24; }
+multi_r25: is i32_bit_2125>25 | multi_last<25 {}
+multi_r25: off is i32_op=4 & i32_bit_2125<=25 & multi_last>=25 & i32_bit_2125 & i32_r_rx [off=(25-i32_bit_2125)*4;] { r25 = *:4 (i32_r_rx + off); }
+multi_r25: off is i32_op=5 & i32_bit_2125<=25 & multi_last>=25 & i32_bit_2125 & i32_r_rx [off=(25-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r25; }
+multi_r26: is i32_bit_2125>26 | multi_last<26 {}
+multi_r26: off is i32_op=4 & i32_bit_2125<=26 & multi_last>=26 & i32_bit_2125 & i32_r_rx [off=(26-i32_bit_2125)*4;] { r26 = *:4 (i32_r_rx + off); }
+multi_r26: off is i32_op=5 & i32_bit_2125<=26 & multi_last>=26 & i32_bit_2125 & i32_r_rx [off=(26-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r26; }
+multi_r27: is i32_bit_2125>27 | multi_last<27 {}
+multi_r27: off is i32_op=4 & i32_bit_2125<=27 & multi_last>=27 & i32_bit_2125 & i32_r_rx [off=(27-i32_bit_2125)*4;] { r27 = *:4 (i32_r_rx + off); }
+multi_r27: off is i32_op=5 & i32_bit_2125<=27 & multi_last>=27 & i32_bit_2125 & i32_r_rx [off=(27-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r27; }
+multi_r28: is i32_bit_2125>28 | multi_last<28 {}
+multi_r28: off is i32_op=4 & i32_bit_2125<=28 & multi_last>=28 & i32_bit_2125 & i32_r_rx [off=(28-i32_bit_2125)*4;] { r28 = *:4 (i32_r_rx + off); }
+multi_r28: off is i32_op=5 & i32_bit_2125<=28 & multi_last>=28 & i32_bit_2125 & i32_r_rx [off=(28-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r28; }
+multi_r29: is i32_bit_2125>29 | multi_last<29 {}
+multi_r29: off is i32_op=4 & i32_bit_2125<=29 & multi_last>=29 & i32_bit_2125 & i32_r_rx [off=(29-i32_bit_2125)*4;] { r29 = *:4 (i32_r_rx + off); }
+multi_r29: off is i32_op=5 & i32_bit_2125<=29 & multi_last>=29 & i32_bit_2125 & i32_r_rx [off=(29-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r29; }
+multi_r30: is i32_bit_2125>30 | multi_last<30 {}
+multi_r30: off is i32_op=4 & i32_bit_2125<=30 & multi_last>=30 & i32_bit_2125 & i32_r_rx [off=(30-i32_bit_2125)*4;] { r30 = *:4 (i32_r_rx + off); }
+multi_r30: off is i32_op=5 & i32_bit_2125<=30 & multi_last>=30 & i32_bit_2125 & i32_r_rx [off=(30-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r30; }
+multi_r31: is multi_last<31 {}
+multi_r31: off is i32_op=4 & i32_bit_2125<=31 & multi_last>=31 & i32_bit_2125 & i32_r_rx [off=(31-i32_bit_2125)*4;] { r31 = *:4 (i32_r_rx + off); }
+multi_r31: off is i32_op=5 & i32_bit_2125<=31 & multi_last>=31 & i32_bit_2125 & i32_r_rx [off=(31-i32_bit_2125)*4;] { *:4 (i32_r_rx + off) = r31; }
+
+# Bounded groups avoid SLEIGH parser operand/depth limits.
+multi_group0: is multi_r0 & multi_r1 & multi_r2 & multi_r3 & multi_r4 & multi_r5 & multi_r6 & multi_r7 { build multi_r0; build multi_r1; build multi_r2; build multi_r3; build multi_r4; build multi_r5; build multi_r6; build multi_r7; }
+multi_group1: is multi_r8 & multi_r9 & multi_r10 & multi_r11 & multi_r12 & multi_r13 & multi_r14 & multi_r15 { build multi_r8; build multi_r9; build multi_r10; build multi_r11; build multi_r12; build multi_r13; build multi_r14; build multi_r15; }
+multi_group2: is multi_r16 & multi_r17 & multi_r18 & multi_r19 & multi_r20 & multi_r21 & multi_r22 & multi_r23 { build multi_r16; build multi_r17; build multi_r18; build multi_r19; build multi_r20; build multi_r21; build multi_r22; build multi_r23; }
+multi_group3: is multi_r24 & multi_r25 & multi_r26 & multi_r27 & multi_r28 & multi_r29 & multi_r30 & multi_r31 { build multi_r24; build multi_r25; build multi_r26; build multi_r27; build multi_r28; build multi_r29; build multi_r30; build multi_r31; }
+multi_list: is multi_group0 & multi_group1 & multi_group2 & multi_group3 { build multi_group0; build multi_group1; build multi_group2; build multi_group3; }
+
+:ldm multi_range, (i32_r_rx) is i32_op=4 & i32_r_sop=7 & i32_r_pcode=1 & i32_bit_2125 & i32_bit_0004 & multi_range & i32_r_rx & multi_list [multi_last=i32_bit_2125+i32_bit_0004;] {
+    build multi_list;
+}
+:stm multi_range, (i32_r_rx) is i32_op=5 & i32_r_sop=7 & i32_r_pcode=1 & i32_bit_2125 & i32_bit_0004 & multi_range & i32_r_rx & multi_list [multi_last=i32_bit_2125+i32_bit_0004;] {
+    build multi_list;
+}

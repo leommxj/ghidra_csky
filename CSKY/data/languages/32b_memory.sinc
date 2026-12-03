@@ -176,11 +176,4 @@ with : i32_op = 0b0011 {
 attach names [multi_last_name] ["r0" "r1" "r2" "r3" "r4" "r5" "r6" "r7" "r8" "r9" "r10" "r11" "r12" "r13" "sp" "r15" "r16" "r17" "r18" "r19" "r20" "r21" "r22" "r23" "r24" "r25" "r26" "r27" "r28" "r29" "r30" "r31" _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _];
 multi_range: i32_r_ry^"-"^multi_last_name is i32_r_ry & multi_last<32 & multi_last_name {}
 
-define pcodeop load_multiple;
-define pcodeop store_multiple;
-:ldm multi_range, (i32_r_rx) is i32_op=4 & i32_r_sop=7 & i32_r_pcode=1 & i32_bit_2125 & i32_bit_0004 & multi_range & i32_r_rx [multi_last=i32_bit_2125+i32_bit_0004;] {
-    load_multiple(i32_r_rx, i32_bit_2125:1, i32_bit_0004:1);
-}
-:stm multi_range, (i32_r_rx) is i32_op=5 & i32_r_sop=7 & i32_r_pcode=1 & i32_bit_2125 & i32_bit_0004 & multi_range & i32_r_rx [multi_last=i32_bit_2125+i32_bit_0004;] {
-    store_multiple(i32_r_rx, i32_bit_2125:1, i32_bit_0004:1);
-}
+@include "32b_multi.sinc"
