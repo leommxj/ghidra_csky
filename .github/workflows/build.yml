@@ -1,62 +1,73 @@
 name: Ghidra CSKY Extension Build
 
 env:
-  ghidra-url: https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_11.0_build/ghidra_11.0_PUBLIC_20231222.zip
-  ghidra-zip-filename: ghidra_11.0_PUBLIC_20231222.zip
-  ghidra-directory: ghidra_11.0_PUBLIC
+  GHIDRA_VERSION: '12.2'
+  GHIDRA_DATE: '20261016'
+  GHIDRA_SHA256: 2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67
 
 on:
+  push:
+    tags: [ 'v*' ]
   release:
-    types: [ created ]
+    types: [ published ]
+
+concurrency:
+  group: release-${{ github.event.release.tag_name || github.ref_name }}
+
+permissions:
+  contents: read
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
+
+    - uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: '25'
+
+    - uses: gradle/actions/setup-gradle@v6
+      with:
+        gradle-version: '9.1.0'
 
     - name: Download Ghidra release
-      uses: carlosperate/download-file-action@v1.0.3
-      id: download-ghidra
-      with:
-        file-url: ${{ env.ghidra-url }}
-        file-name: ${{ env.ghidra-zip-filename }}
-
-    - name: Unzip Ghidra
-      uses: TonyBogdanov/zip@1.0
-      with:
-        args: unzip -qq ${{ steps.download-ghidra.outputs.file-path }} -d .
-    - uses: actions/setup-java@v1
-      with:
-        java-version: '17'
+      run: |
+        archive="ghidra_${GHIDRA_VERSION}_PUBLIC_${GHIDRA_DATE}.zip"
+        curl -fL --retry 3 -o "$RUNNER_TEMP/$archive" \
+          "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_${GHIDRA_VERSION}_build/$archive"
+        echo "$GHIDRA_SHA256  $RUNNER_TEMP/$archive" | sha256sum --check
+        unzip -q "$RUNNER_TEMP/$archive" -d "$RUNNER_TEMP"
+        echo "GHIDRA_INSTALL_DIR=$RUNNER_TEMP/ghidra_${GHIDRA_VERSION}_PUBLIC" >> "$GITHUB_ENV"
 
     - name: Build extension
-      uses: eskatos/gradle-command-action@v1
-      with:
-        gradle-version: '8.5'
-        build-root-directory: ${{ github.workspace }}/CSKY
-        arguments: '-PGHIDRA_INSTALL_DIR=${{ github.workspace }}/${{ env.ghidra-directory }}'
+      run: |
+        "$GHIDRA_INSTALL_DIR/support/sleigh" -a CSKY/data/languages
+        test -s CSKY/data/languages/csky_v2.sla
+        gradle --no-daemon -p CSKY buildExtension
 
-    - name: Upload built extension
-      uses: actions/upload-artifact@v4
-      with:
-        name: extension
-        path: CSKY/dist/*.zip
+    - name: Verify packaged SLEIGH
+      run: |
+        for archive in CSKY/dist/*.zip; do
+          unzip -p "$archive" CSKY/data/languages/csky_v2.sla | cmp - CSKY/data/languages/csky_v2.sla
+        done
 
-  release:
-    runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'release' }}
-    needs: build
-
-    steps:
-    - name: Download built extension
-      uses: actions/download-artifact@v4
-      with:
-        name: extension
-    - name: Upload extension to release
-      uses: skx/github-action-publish-binaries@master
+    - name: Publish release
+      working-directory: CSKY/dist
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      with:
-        args: '*.zip'
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        RELEASE_TAG: ${{ github.event.release.tag_name || github.ref_name }}
+      run: |
+        sha256sum *.zip > SHA256SUMS
+        if gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
+          gh release upload "$RELEASE_TAG" *.zip SHA256SUMS --clobber
+        else
+          gh release create "$RELEASE_TAG" *.zip SHA256SUMS --verify-tag \
+            --title "$RELEASE_TAG" --generate-notes \
+            --notes "Built for Ghidra ${GHIDRA_VERSION} (JDK 25). Includes precompiled SLEIGH definitions and their sources."
+        fi
