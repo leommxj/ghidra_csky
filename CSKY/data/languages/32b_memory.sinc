@@ -157,3 +157,23 @@ pop32braced: {pop32r28, pop32list2, pop32lr, pop32list1} is pop32r28 & pop32list
     local tmp:4 = r15 & 0xfffffffe;
     return [tmp];
 }
+
+
+# Global-base-relative stores (the matching loads are in 32b_data.sinc): address = r28 + (offset scaled by the access size)
+with : i32_op = 0b0011 {
+    :srs.b i32_imm18_rz, [disp] is i32_imm18_sop = 0b100 & i32_imm18_rz & i32_imm18_imm_h & i32_imm18_imm_l [disp = (i32_imm18_imm_h<<16)+i32_imm18_imm_l;] {
+        *:1 (r28 + disp) = i32_imm18_rz:1;
+    }
+    :srs.h i32_imm18_rz, [disp] is i32_imm18_sop = 0b101 & i32_imm18_rz & i32_imm18_imm_h & i32_imm18_imm_l [disp = ((i32_imm18_imm_h<<16)+i32_imm18_imm_l)<<1;] {
+        *:2 (r28 + disp) = i32_imm18_rz:2;
+    }
+    :srs.w i32_imm18_rz, [disp] is i32_imm18_sop = 0b110 & i32_imm18_rz & i32_imm18_imm_h & i32_imm18_imm_l [disp = ((i32_imm18_imm_h<<16)+i32_imm18_imm_l)<<2;] {
+        *:4 (r28 + disp) = i32_imm18_rz:4;
+    }
+}
+
+# IMM5 encodes the number of registers after the first one.
+attach names [multi_last_name] ["r0" "r1" "r2" "r3" "r4" "r5" "r6" "r7" "r8" "r9" "r10" "r11" "r12" "r13" "sp" "r15" "r16" "r17" "r18" "r19" "r20" "r21" "r22" "r23" "r24" "r25" "r26" "r27" "r28" "r29" "r30" "r31" _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _];
+multi_range: i32_r_ry^"-"^multi_last_name is i32_r_ry & multi_last<32 & multi_last_name {}
+
+@include "32b_multi.sinc"

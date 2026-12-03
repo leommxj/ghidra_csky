@@ -15,9 +15,9 @@
 - [x] INCT32 C=1 add immediate
 - [x] DECF32 C=0 subtract immediate
 - [x] DECT32 C=1 subtract immediate
-- [ ] DECGT32 Set C bit when greater than zero in subtraction
+- [x] DECGT32 Set C bit when greater than zero in subtraction
 - [ ] DECLT32 Set C bit when smaller than zero in subtraction
-- [ ] DECNE32 Set C bit when not equal to zero in subtraction
+- [x] DECNE32 Set C bit when not equal to zero in subtraction
 ##### logical operation
 - [x] AND32 Bitwise AND
 - [x] ANDI32 Bitwise AND immediate
@@ -49,8 +49,8 @@
 - [x] CMPHSI32 Compare immediate unsigned when greater or equal
 - [x] CMPLT32 Compare signed when smaller
 - [x] CMPLTI32 Compare immediate signed when smaller
-- [ ] TST32 Null-test
-- [ ] TSTNBZ32 Register test without byte equal to zero
+- [x] TST32 Null-test
+- [x] TSTNBZ32 Register test without byte equal to zero
 ##### data transfer
 - [x] MOV32 Move
 - [x] MOVF32 C=0 Move
@@ -82,10 +82,10 @@
 - [ ] ZEXTH32 Extract half-word and extend unsigned
 - [ ] SEXTB32 Extract byte and extend signed
 - [ ] SEXTH32 Extract half-word and extend signed
-- [ ] XTRB0.32 Extract byte 0 and extend unsigned
-- [ ] XTRB1.32 Extract byte 1 and extend unsigned
-- [ ] XTRB2.32 Extract byte 2 and extend unsigned 
-- [ ] XTRB3.32 Extract byte 3 and extend unsigned
+- [x] XTRB0.32 Extract byte 0 and extend unsigned
+- [x] XTRB1.32 Extract byte 1 and extend unsigned
+- [x] XTRB2.32 Extract byte 2 and extend unsigned 
+- [x] XTRB3.32 Extract byte 3 and extend unsigned
 - [ ] BREV32 Bit-reverse
 - [ ] REVB32 Byte-reverse
 - [ ] REVH32 Half-word byte-reverse 
@@ -96,7 +96,7 @@
 - [ ] MULS32 Multiply signed
 - [ ] MULSA32 Multiply-accumulate signed
 - [ ] MULSS32 Multiply-subtract signed
-- [ ] MULSH32 16-bit multiply signed
+- [x] MULSH32 16-bit multiply signed
 - [ ] MULSHA32 16-bit multiply-accumulate signed
 - [ ] MULSHS32 16-bit multiply-subtract signed
 - [ ] MULSW32 16x32 multiply signed
@@ -113,8 +113,8 @@
 - [x] DIVS32 Divide signed
 ##### miscellaneous operation
 - [x] ABS32 Absolute value
-- [ ] FF0. 32 Fast find 0
-- [ ] FF1. 32 Fast find 1
+- [x] FF0. 32 Fast find 0
+- [x] FF1. 32 Fast find 1
 - [x] BMASKI32 Bit mask generation immediate
 - [ ] BGENR32 Register bit generation
 - [ ] BGENI32 Bit generation immediate
@@ -171,9 +171,9 @@
 - [ ] LRS32.B Load byte sign
 - [ ] LRS32.H Load half-word sign
 - [ ] LRS32.W Load word sign
-- [ ] SRS32.B Store byte sign
-- [ ] SRS32.H Store half-word sign
-- [ ] SRS32.W Store word sign
+- [x] SRS32.B Store byte sign
+- [x] SRS32.H Store half-word sign
+- [x] SRS32.W Store word sign
 #### Co-processor
 ##### co-processor data transfer
 - [ ] CPRGR32 Read transfer from general-purpose register of co-processor
@@ -188,22 +188,22 @@
 - [ ] CPOP32 Co-processor operation instruction
 #### Privileged instruction
 ##### control register operation
-- [ ] MFCR32 Read from control register
-- [ ] MTCR32 Write to control register
-- [ ] PSRSET32 Set PSR bit
-- [ ] PSRCLR32 Clear PSR bit
+- [x] MFCR32 Read from control register
+- [x] MTCR32 Write to control register
+- [x] PSRSET32 Set PSR bit
+- [x] PSRCLR32 Clear PSR bit
 ##### Low power consumption
-- [ ] WAIT32 Enter low power consumption wait mode
-- [ ] DOZE32 Enter low power consumption doze mode
-- [ ] STOP32 Enter low power consumption stop mode
+- [x] WAIT32 Enter low power consumption wait mode
+- [x] DOZE32 Enter low power consumption doze mode
+- [x] STOP32 Enter low power consumption stop mode
 ##### Abnormal return
-- [ ] RTE32 Return from abnormal and normal interrupt
-- [ ] RFI32 Return from fast interrupt
+- [x] RTE32 Return from abnormal and normal interrupt
+- [x] RFI32 Return from fast interrupt
 ##### Safe state
 - [ ] STRAP32 Enter safe state
 - [ ] SRTE32 Return from safe state
 #### Special Function
-- [ ] SYNC32 Synchronize CPU
+- [x] SYNC32 Synchronize CPU
 - [ ] BKPT32 Breakpoint instruction
 - [ ] SCE32 Set conditional execution
 - [ ] IDLY32 Ban interrupt identification
@@ -247,8 +247,8 @@
 - [x] CMPHSI16 Compare immediate unsigned when greater or equal
 - [x] CMPLT16 Compare signed when smaller
 - [x] CMPLTI16 Compare immediate signed when smaller
-- [ ] TST16 Null-test
-- [ ] TSTNBZ16 Register test without byte equal to zero
+- [x] TST16 Null-test
+- [x] TSTNBZ16 Register test without byte equal to zero
 ##### data transfer
 - [x] MOV16 Move
 - [x] MOVI16 Move immediate
@@ -297,10 +297,10 @@
 - [ ] BPOP16.H Binary pop of translated half-word
 - [ ] BPOP16.W Binary pop of translated word
 #####  interrupt nesting acceleration
-- [ ] NIE Interrupt nesting enable
-- [ ] NIR Interrupt nesting return
-- [ ] IPUSH Interrupt push
-- [ ] IPOP Interrupt pop
+- [x] NIE Interrupt nesting enable
+- [x] NIR Interrupt nesting return
+- [x] IPUSH Interrupt push
+- [x] IPOP Interrupt pop
 
 ### Float
 TBD
