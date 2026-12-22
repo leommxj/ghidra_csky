@@ -38,6 +38,13 @@
         <pentry minsize="1" maxsize="4">
           <register name="r0"/>
         </pentry>
+        <pentry minsize="1" maxsize="4">
+          <register name="r1"/>
+        </pentry>
+        <rule>
+          <datatype name="any"/>
+          <join/>
+        </rule>
      </output>
 
       <unaffected>
@@ -53,7 +60,26 @@
         <register name="r15"/>
         <register name="r16"/>
         <register name="r17"/>
+        <register name="r28"/>
       </unaffected>
+      <killedbycall>
+        <register name="r0"/>
+        <register name="r1"/>
+        <register name="r2"/>
+        <register name="r3"/>
+        <register name="r12"/>
+        <register name="r13"/>
+        <register name="r18"/>
+        <register name="r19"/>
+        <register name="r20"/>
+        <register name="r21"/>
+        <register name="r22"/>
+        <register name="r23"/>
+        <register name="r24"/>
+        <register name="r25"/>
+        <register name="hi"/>
+        <register name="lo"/>
+      </killedbycall>
 
     </prototype>
   </default_proto>
